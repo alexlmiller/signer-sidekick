@@ -15,7 +15,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fastify/static": "10.1.2",
+    "@fastify/static": "10.1.12",
     "@stacks/transactions": "7.5.0",
     "@stx-labs/signer-sidekick-api-contracts": "workspace:*",
     "@stx-labs/signer-sidekick-protocol": "workspace:*",
