@@ -6,6 +6,13 @@ node and an indexed Stacks API.
 
 ![Signer Sidekick dashboard overview with fixture data](docs/assets/dashboard-overview.jpg)
 
+## Try it with an agent
+
+```text
+Read AGENTS.md in https://github.com/alexlmiller/signer-sidekick first.
+Run the dashboard tests with fixtures and show me the desktop and phone checks. Do not connect a wallet or a live signer.
+```
+
 ## Use
 
 - [Install on mainnet](docs/operator/deployment.md)
