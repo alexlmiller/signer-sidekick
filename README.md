@@ -1,45 +1,36 @@
 # Signer Sidekick
 
-Signer Sidekick monitors and operates one running Stacks PoX-5 signer and pool. It reconciles
-registration, pool membership, rewards, manager actions, and signer health against the operator's
-node and an indexed Stacks API.
+Monitor an existing Stacks PoX-5 signer and manage its pool. Check registration, see who’s in the pool and track rewards against your node and an indexed Stacks API.
 
-![Signer Sidekick dashboard overview with fixture data](docs/assets/dashboard-overview.jpg)
+![Signer Sidekick dashboard showing signer health and pool activity with sample data](docs/assets/dashboard-overview.jpg)
 
 ## Try it with an agent
 
 ```text
-Read AGENTS.md in https://github.com/alexlmiller/signer-sidekick first.
-Run the dashboard tests with fixtures and show me the desktop and phone checks. Do not connect a wallet or a live signer.
+Read AGENTS.md in https://github.com/alexlmiller/signer-sidekick.
+Use the dashboard fixtures to show me what happens on desktop and mobile
+when the signer manager is missing. Leave wallets and live signers disconnected.
 ```
+
+## Try it locally
+
+Use the [pinned Node.js and pnpm versions](docs/operator/development.md#setup). Run these commands from the repo root. Skip the browser download if Playwright already has Chromium.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e:dashboard --project=desktop --project=mobile --grep "shows focused recovery"
+```
+
+Both checks look for “Signer manager not found” and a **Recheck** button. The test server stops automatically.
 
 ## Use
 
-- [Install on mainnet](docs/operator/deployment.md)
-- [Configure the node and signer](docs/operator/node-signer-requirements.md)
-- [Operate and recover Sidekick](docs/operator/operations.md)
-- [Evaluate on Testnet](docs/operator/testnet-deployment.md)
+Start with a [running node and signer](docs/operator/node-signer-requirements.md) and a [deployed manager](https://stx.fan/zero_to/signing/). [StacksUp](https://github.com/stx-labs/stacksup) can manage the infrastructure.
 
-Sidekick starts after the node, signer, and signer-manager are running. Use
-[Zero to Signing](https://stx.fan/zero_to/signing/) to deploy the manager and
-[StacksUp](https://github.com/stx-labs/stacksup) to manage node and signer infrastructure.
+[Try Testnet](docs/operator/testnet-deployment.md) or [install on mainnet](docs/operator/deployment.md). Sidekick supports STX-only positions and the STX side of Bitcoin bonds. You can monitor any PoX-5 manager. Each operation needs a [reviewed adapter](docs/operator/deployment.md#manager-compatibility).
 
-Sidekick supports STX-only positions and the STX side of Bitcoin bonds. Manager and signer keys
-remain in the operator's wallet and signer. Any PoX-5-compatible manager receives
-[core monitoring](docs/operator/deployment.md#manager-compatibility); manager operations are enabled
-individually through reviewed capability adapters. Optional reward runs use a separate, low-balance
-gas wallet and one approved recipe at a time, manually or through an
-[opt-in schedule](docs/operator/operations.md#automatic-reward-runs).
+Your wallet holds the manager key. Your signer holds the signer key. Optional [reward runs](docs/operator/operations.md#automatic-reward-runs) use a separate low-balance gas wallet and one approved recipe at a time.
 
-## Development
-
-Requires Node.js 24.22.1 and pnpm 10.32.1. See [Development](docs/operator/development.md).
-
-```sh
-pnpm install
-pnpm check
-pnpm test
-pnpm build
-```
-
-GPL-3.0-only. See [NOTICE.md](NOTICE.md) and [contract provenance](contracts/PROVENANCE.md).
+[Operations and recovery](docs/operator/operations.md) · [Development](docs/operator/development.md) · [GPL-3.0-only](LICENSE) · [Notices](NOTICE.md) · [Contract sources](contracts/PROVENANCE.md)
